@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegram-ai-content-bot"
+version = "0.1.0"
+description = "Telegram bot with Claude: AI assistant with memory, post generation with approval, and scheduled autoposting to a channel."
+requires-python = ">=3.10"
+dependencies = ["aiogram>=3.13", "anthropic>=2.25", "apscheduler>=3.10,<4", "pydantic-settings>=2.4"]
+
+[tool.setuptools]
+packages = ["bot"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
